@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai Corner</title>
+    <link rel="stylesheet" href="script.css">
+</head>
+<body>
+    <main class="center-page">
+    <!-- Navbar for logo and links -->
+    <nav class="navbar">
+        <span class="label-logo">☕️ Chai Corner</span>
+
+        <a href="#about-us">ABOUT</a>
+        <a href="#menu">MENU</a>
+        <a href="#contact">CONTACT US</a>
+        <a href="#reviews">REVIEWS</a>
+    </nav>
+
+    <!-- Hero section for welcoming a customer -->
+    <section class="hero-section">
+        <h2 style="font-size: 80px; margin-bottom: 35px;"><i>Welcome to</i></h2>
+        <h1 style="font-size: 120px; margin-bottom: 20px; font-weight: 500;">Mere Chai Ki Tapri Pe</h1>
+        <p style="font-size: 30px; margin-bottom: 40px;">Fresh chai, Hott snacks and Happy conversations since TODAY</p>
+
+        <a href="#menu" class="see-our-menu-btn">See our Menu</a>
+    </section>
+
+    <!-- About Us section -->
+    <section id="about-us" class="about-us">
+        <h3 style="font-size: 28px; font-weight: 600;"><span>About Us</span></h3>
+
+        <div class="about-row">
+            <p style="padding: 20px; font-size: 30px;" class="about-us-des">
+                <span>"Meri Chai Ki Tapri Pe" started as a small tea stall near the college gate. Today, it is a cozy cafe where students, families, and friends come together. We make every cup of chai with fresh milk, real spices, and lots of love. Our snacks are made fresh every morning in our own kitchen.</span>
+            </p>
+
+            <div class="about-audio">
+                <h4>Listen to Our Cafe Vibe ☕️</h4>
+                <p>Hear the sound of fresh chai brewing and cozy cafe chatter.</p>
+
+                <!-- Autoplaying audio linked to your file -->
+                <audio id="cafeAudio" autoplay loop controls preload="auto">
+                    <source src="MERI CHAI KI.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+
+                <!-- Custom Play & Pause Controls -->
+                <div class="audio-buttons">
+                    <button type="button" id="playBtn" class="audio-btn">▶ Play</button>
+                    <button type="button" id="pauseBtn" class="audio-btn">⏸ Pause</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const cafeAudio = document.getElementById("cafeAudio");
+        const playBtn = document.getElementById("playBtn");
+        const pauseBtn = document.getElementById("pauseBtn");
+
+        // Automatically play audio when the website opens
+        window.addEventListener("load", function () {
+            cafeAudio.play().catch(function () {
+                // If browser blocks unmuted autoplay on initial load, start on first click
+                document.addEventListener("click", function startOnFirstClick() {
+                    cafeAudio.play();
+                    document.removeEventListener("click", startOnFirstClick);
+                });
+            });
+        });
+
+        playBtn.addEventListener("click", function () {
+            cafeAudio.play();
+        });
+
+        pauseBtn.addEventListener("click", function () {
+            cafeAudio.pause();
+        });
+    </script>
+   <!-- ================= MENU ================= -->
+  <section class="menu-section" id="menu">
+    <h2 class="menu-title">Our Menu</h2>
+
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="card-icon">☕️</div>
+        <h3 class="card-title">Masala Chai</h3>
+        <p class="card-text">Strong tea boiled with ginger, cardamom and fresh milk.</p>
+        <span class="price-badge">₹ 30</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-icon">☕️</div>
+        <h3 class="card-title">Filter Coffee</h3>
+        <p class="card-text">South Indian style coffee, frothy and full of flavour.</p>
+        <span class="price-badge">₹ 40</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-icon">🥪</div>
+        <h3 class="card-title">Veg Sandwich</h3>
+        <p class="card-text">Grilled bread with veggies, cheese and green chutney.</p>
+        <span class="price-badge">₹ 60</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-icon">🥟</div>
+        <h3 class="card-title">Samosa</h3>
+        <p class="card-text">Crispy samosa filled with spicy potato masala.</p>
+        <span class="price-badge">₹ 20</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-icon">🍪</div>
+        <h3 class="card-title">Butter Cookies</h3>
+        <p class="card-text">Soft homemade cookies. Perfect with a cup of chai.</p>
+        <span class="price-badge">₹ 25</span>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-icon">🍋</div>
+        <h3 class="card-title">Lemon Iced Tea</h3>
+        <p class="card-text">Chilled tea with lemon and mint for hot summer days.</p>
+        <span class="price-badge">₹ 50</span>
+        <span class="tag sold-out">Sold Out</span>
+      </div>
+    </div>
+  </section>
+
+<!-- ================= OFFER ================= -->
+  <div class="offer-banner">
+    <p class="offer-text">
+      🎉 <strong>Student Offer:</strong> Show your college ID and get <strong>10% OFF</strong> on every order!
+    </p>
+  </div>
+
+  <!-- ================= REVIEWS ================= -->
+  <section class="reviews-section" id="reviews">
+    <h2 class="reviews-title">What People Say</h2>
+
+    <div class="reviews-outer-box">
+      <div class="reviews-box">
+        <p class="review-item">
+          <span class="review-quote">"Best masala chai in the city! I come here every evening."</span>
+          <span class="reviewer">- Yash Gautam</span>
+        </p>
+        <p class="review-item">
+          <span class="review-quote">"The samosas are super crispy and the staff is very friendly."</span>
+          <span class="reviewer">- Gladden Rumao</span>
+        </p>
+        <p class="review-item">
+          <span class="review-quote">"Perfect place to study with friends. Cheap and tasty."</span>
+          <span class="reviewer">- Souvik Roy</span>
+        </p>
+        <p class="review-item">
+          <span class="review-quote">"Filter coffee reminds me of my grandmother's kitchen."</span>
+          <span class="reviewer">- Vishwa Mohan</span>
+        </p>
+        <p class="review-item">
+          <span class="review-quote">"Cosy place, good music and great cookies."</span>
+          <span class="reviewer">- Rishab Bafna</span>
+        </p>
+        <p class="review-item">
+          <span class="review-quote">"Student offer is a big help. Love this café!"</span>
+          <span class="reviewer">- Modui Chai Wala</span>
+        </p>
+      </div>
+    </div>
+  </section>
+ <!-- ================= CONTACT ================= -->
+  <section class="contact-section" id="contact">
+    <h2 class="contact-title">Visit Us</h2>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 class="contact-heading">📍 ADDRESS</h3>
+        <p class="contact-detail">
+          12, College Road,<br>
+          Near City Library
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <h3 class="contact-heading">⏰ Timings</h3>
+        <p class="contact-detail">
+          Mon - Sat: 8 AM - 10 PM<br>
+          PM<br>
+          Sun
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <h3 class="contact-heading">📞Call US</h3>
+        <p class="contact-detail">
+          +91 987654321<br>
+          <span class="secret">Owner's personal number</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <p class="footer-text">
+      ❤️ Made with HTML &amp; CSS Upgrad School of Technology 2026-2030
+    </p>
+  </footer>
+</main>
+</body>
+</html>
